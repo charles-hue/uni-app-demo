@@ -1,0 +1,302 @@
+/* ===========================================================
+   Modern theme: flat surfaces, thin borders, one accent colour, generous spacing.
+   Same class names as the Aero stylesheet, so the two are interchangeable.
+   Every colour is a variable. ".root" is the light palette, ".root.dark" replaces it for dark mode.
+   =========================================================== */
+
+/* ---------------------------- LIGHT PALETTE ---------------------------- */
+.root {
+    -app-bg: #f5f6f8;
+    -app-surface: #ffffff;
+    -app-subtle: #f0f2f5;
+    -app-hover: #eef0f4;
+    -app-border: #e3e6ec;
+    -app-text: #111827;
+    -app-muted: #6b7280;
+
+    -app-accent: #4f46e5;
+    -app-accent-soft: #e9e8fd;
+    -app-ring: rgba(79, 70, 229, 0.30);
+
+    -app-go: #16a34a;
+    -app-danger: #dc2626;
+
+    -app-shadow: rgba(17, 24, 39, 0.08);
+
+    -fx-font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    -fx-font-size: 13px;
+    -fx-background-color: -app-bg;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+
+/* ----------------------------- DARK PALETTE ----------------------------- */
+.root.dark {
+    -app-bg: #0f1115;
+    -app-surface: #181b22;
+    -app-subtle: #20242d;
+    -app-hover: #262b36;
+    -app-border: #2c313d;
+    -app-text: #e6e8ee;
+    -app-muted: #9aa3b2;
+
+    -app-accent: #7c83f7;
+    -app-accent-soft: #272a4d;
+    -app-ring: rgba(124, 131, 247, 0.35);
+
+    -app-go: #22b95a;
+    -app-danger: #ef4444;
+
+    -app-shadow: rgba(0, 0, 0, 0.45);
+}
+
+.label {
+    -fx-text-fill: -app-text;
+}
+
+/* Quiet text for hints and captions. Add with: label.getStyleClass().add("muted") */
+.muted {
+    -fx-text-fill: -app-muted;
+}
+
+/* ---------- Buttons ---------- */
+
+.button {
+    -fx-background-color: -app-accent;
+    -fx-background-insets: 0;
+    -fx-background-radius: 8;
+    -fx-border-color: transparent;
+    -fx-border-radius: 8;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-padding: 9 18 9 18;
+    -fx-cursor: hand;
+}
+
+.button:hover {
+    -fx-background-color: derive(-app-accent, -10%);
+}
+
+.button:pressed {
+    -fx-background-color: derive(-app-accent, -18%);
+}
+
+.button:disabled {
+    -fx-opacity: 0.45;
+}
+
+/* Outlined neutral button for Refresh and the theme switch. Add with: button.getStyleClass().add("secondary") */
+.button.secondary {
+    -fx-background-color: -app-surface;
+    -fx-border-color: -app-border;
+    -fx-text-fill: -app-text;
+}
+
+.button.secondary:hover {
+    -fx-background-color: -app-hover;
+}
+
+.button.secondary:pressed {
+    -fx-background-color: -app-subtle;
+}
+
+/* Green button for positive actions. Add with: button.getStyleClass().add("go") */
+.button.go {
+    -fx-background-color: -app-go;
+}
+
+.button.go:hover {
+    -fx-background-color: derive(-app-go, -10%);
+}
+
+.button.go:pressed {
+    -fx-background-color: derive(-app-go, -18%);
+}
+
+/* Red button for Logout and other destructive actions. Add with: button.getStyleClass().add("danger") */
+.button.danger {
+    -fx-background-color: -app-danger;
+}
+
+.button.danger:hover {
+    -fx-background-color: derive(-app-danger, -10%);
+}
+
+.button.danger:pressed {
+    -fx-background-color: derive(-app-danger, -18%);
+}
+
+/* ---------- Inputs ---------- */
+
+.text-field,
+.password-field {
+    -fx-background-color: -app-surface;
+    -fx-background-radius: 8;
+    -fx-border-color: -app-border;
+    -fx-border-radius: 8;
+    -fx-padding: 9 12 9 12;
+    -fx-text-inner-color: -app-text;
+    -fx-prompt-text-fill: -app-muted;
+    -fx-highlight-fill: -app-accent;
+    -fx-highlight-text-fill: white;
+}
+
+.text-field:focused,
+.password-field:focused,
+.text-area:focused,
+.combo-box-base:focused {
+    -fx-border-color: -app-accent;
+    -fx-effect: dropshadow(gaussian, -app-ring, 6, 0.4, 0, 0);
+}
+
+.text-area {
+    -fx-background-color: -app-surface;
+    -fx-background-radius: 8;
+    -fx-border-color: -app-border;
+    -fx-border-radius: 8;
+    -fx-text-inner-color: -app-text;
+    -fx-prompt-text-fill: -app-muted;
+    -fx-highlight-fill: -app-accent;
+    -fx-highlight-text-fill: white;
+}
+
+.text-area .content {
+    -fx-background-color: -app-surface;
+    -fx-background-radius: 8;
+}
+
+.combo-box-base {
+    -fx-background-color: -app-surface;
+    -fx-background-radius: 8;
+    -fx-border-color: -app-border;
+    -fx-border-radius: 8;
+}
+
+.combo-box-base .list-cell {
+    -fx-text-fill: -app-text;
+}
+
+/* ---------- Header and tabs ---------- */
+
+.app-header {
+    -fx-background-color: -app-surface;
+    -fx-border-color: -app-border;
+    -fx-border-width: 0 0 1 0;
+}
+
+.tab-pane > .tab-header-area > .tab-header-background {
+    -fx-background-color: -app-surface;
+    -fx-border-color: -app-border;
+    -fx-border-width: 0 0 1 0;
+}
+
+.tab-pane .tab {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-background-radius: 0;
+    -fx-border-color: transparent;
+    -fx-border-width: 0 0 2 0;
+    -fx-padding: 9 20 9 20;
+}
+
+.tab-pane .tab:hover {
+    -fx-background-color: -app-hover;
+}
+
+.tab-pane .tab:selected {
+    -fx-border-color: transparent transparent -app-accent transparent;
+}
+
+.tab-pane .tab .tab-label {
+    -fx-text-fill: -app-muted;
+    -fx-font-weight: bold;
+    -fx-font-size: 13px;
+}
+
+.tab-pane .tab:selected .tab-label {
+    -fx-text-fill: -app-accent;
+}
+
+.tab-pane > .tab-content-area {
+    -fx-background-color: transparent;
+}
+
+/* ---------- Lists and cards ---------- */
+
+.scroll-pane,
+.scroll-pane > .viewport {
+    -fx-background-color: transparent;
+}
+
+.scroll-pane {
+    -fx-padding: 0;
+}
+
+/* Add with: node.getStyleClass().add("card") */
+.card {
+    -fx-background-color: -app-surface;
+    -fx-background-radius: 12;
+    -fx-border-color: -app-border;
+    -fx-border-radius: 12;
+    -fx-padding: 14 16 14 16;
+    -fx-effect: dropshadow(gaussian, -app-shadow, 10, 0, 0, 2);
+}
+
+/* ---------- Table ---------- */
+
+.table-view {
+    -fx-background-color: -app-surface;
+    -fx-background-radius: 10;
+    -fx-border-color: -app-border;
+    -fx-border-radius: 10;
+}
+
+.table-view .column-header,
+.table-view .filler {
+    -fx-background-color: -app-subtle;
+    -fx-size: 38;
+    -fx-border-color: transparent transparent -app-border transparent;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: -app-muted;
+    -fx-font-weight: bold;
+}
+
+.table-row-cell {
+    -fx-background-color: -app-surface;
+    -fx-border-color: transparent transparent -app-border transparent;
+    -fx-cell-size: 36;
+}
+
+.table-row-cell:odd {
+    -fx-background-color: -app-surface;
+}
+
+.table-row-cell:hover {
+    -fx-background-color: -app-hover;
+}
+
+.table-row-cell:selected {
+    -fx-background-color: -app-accent-soft;
+}
+
+.table-cell {
+    -fx-text-fill: -app-text;
+}
+
+.table-row-cell:selected .table-cell {
+    -fx-text-fill: -app-text;
+}
+
+/* ---------- Login screen ---------- */
+
+.login-root {
+    -fx-background-color: -app-bg;
+}
+
+.app-title {
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -app-text;
+}

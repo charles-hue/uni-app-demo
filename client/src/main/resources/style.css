@@ -1,0 +1,363 @@
+/* ===========================================================
+   Frutiger Aero theme with a light and a dark palette.
+   Every colour lives in a variable. The ".root" block is the light palette,
+   and the ".root.dark" block below it replaces those same variables for dark mode.
+   Change a colour in one place and the whole app follows.
+   =========================================================== */
+
+/* ---------------------------- LIGHT PALETTE ---------------------------- */
+.root {
+    -app-sky-top: #b4e4ff;
+    -app-sky-mid: #e6f8ff;
+    -app-sky-bottom: #d2f0c4;
+
+    -app-accent: #1f86d6;
+    -app-accent-light: #6cc6ff;
+    -app-border: #9fd3f2;
+    -app-text: #17324d;
+    -app-muted: #4d6a85;
+    -app-edge: #ffffff;
+    -app-shadow: rgba(30, 120, 190, 0.30);
+
+    -app-input: #ffffff;
+    -app-input-shadow: rgba(23, 80, 130, 0.18);
+
+    -app-btn-1: #8fd8ff;
+    -app-btn-2: #3aa6ee;
+    -app-btn-3: #1d86da;
+    -app-btn-4: #4bbdf7;
+
+    -app-sec-1: #ffffff;
+    -app-sec-2: #eaf6ff;
+    -app-sec-3: #cfe9fb;
+    -app-sec-4: #e6f5ff;
+
+    -app-header-top: rgba(255, 255, 255, 0.95);
+    -app-header-bottom: rgba(200, 235, 255, 0.85);
+
+    -app-card-top: rgba(255, 255, 255, 0.92);
+    -app-card-bottom: rgba(232, 247, 255, 0.78);
+
+    -app-tab-top: rgba(255, 255, 255, 0.55);
+    -app-tab-bottom: rgba(190, 228, 250, 0.55);
+    -app-tabsel-top: #ffffff;
+    -app-tabsel-mid: #eaf7ff;
+    -app-tabsel-bottom: #d3edff;
+
+    -app-table-bg: rgba(255, 255, 255, 0.75);
+    -app-table-head-top: #f6fcff;
+    -app-table-head-bottom: #cde9fb;
+    -app-table-head-line: #a9d6f1;
+    -app-row: rgba(255, 255, 255, 0.85);
+    -app-row-odd: rgba(226, 243, 255, 0.85);
+    -app-row-select-top: #a8dfff;
+    -app-row-select-bottom: #5cb9f0;
+
+    -fx-font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    -fx-font-size: 13px;
+    -fx-background-color: linear-gradient(to bottom, -app-sky-top 0%, -app-sky-mid 55%, -app-sky-bottom 100%);
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+
+/* ----------------------------- DARK PALETTE ----------------------------- */
+.root.dark {
+    -app-sky-top: #08182e;
+    -app-sky-mid: #0f2f52;
+    -app-sky-bottom: #0c3a3d;
+
+    -app-accent: #4db4f5;
+    -app-accent-light: #6cc6ff;
+    -app-border: #3f78a8;
+    -app-text: #e8f2fb;
+    -app-muted: #9db8d0;
+    -app-edge: rgba(140, 190, 235, 0.40);
+    -app-shadow: rgba(0, 0, 0, 0.50);
+
+    -app-input: #10263f;
+    -app-input-shadow: rgba(0, 0, 0, 0.45);
+
+    -app-btn-1: #4fb2f0;
+    -app-btn-2: #2183d2;
+    -app-btn-3: #145fae;
+    -app-btn-4: #2c93e0;
+
+    -app-sec-1: #3b5f82;
+    -app-sec-2: #2c4a68;
+    -app-sec-3: #203a55;
+    -app-sec-4: #2a4766;
+
+    -app-header-top: rgba(24, 52, 86, 0.95);
+    -app-header-bottom: rgba(12, 32, 58, 0.90);
+
+    -app-card-top: rgba(34, 66, 102, 0.88);
+    -app-card-bottom: rgba(18, 42, 72, 0.82);
+
+    -app-tab-top: rgba(40, 72, 108, 0.55);
+    -app-tab-bottom: rgba(18, 40, 68, 0.55);
+    -app-tabsel-top: #2f5a86;
+    -app-tabsel-mid: #234a72;
+    -app-tabsel-bottom: #1a3a5c;
+
+    -app-table-bg: rgba(16, 38, 63, 0.78);
+    -app-table-head-top: #2d537d;
+    -app-table-head-bottom: #1c3a5c;
+    -app-table-head-line: #3f78a8;
+    -app-row: rgba(16, 38, 63, 0.85);
+    -app-row-odd: rgba(26, 52, 84, 0.85);
+    -app-row-select-top: #3f90d6;
+    -app-row-select-bottom: #1f6fb8;
+}
+
+/* To use your own artwork as the backdrop, put a picture (for example bg.jpg) in the same resources
+   folder as this file, then replace the -fx-background-color line in ".root" with:
+
+       -fx-background-image: url("bg.jpg");
+       -fx-background-size: cover;
+       -fx-background-position: center;
+*/
+
+.label {
+    -fx-text-fill: -app-text;
+}
+
+/* Quiet text for hints and captions. Add with: label.getStyleClass().add("muted") */
+.muted {
+    -fx-text-fill: -app-muted;
+}
+
+/* ---------- Glossy buttons ---------- */
+
+.button {
+    -fx-background-color: linear-gradient(to bottom, -app-btn-1 0%, -app-btn-2 48%, -app-btn-3 52%, -app-btn-4 100%);
+    -fx-background-insets: 0;
+    -fx-background-radius: 16;
+    -fx-border-color: -app-edge;
+    -fx-border-width: 1.5;
+    -fx-border-radius: 16;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-padding: 8 20 8 20;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, -app-shadow, 8, 0.1, 0, 2);
+}
+
+.button:hover {
+    -fx-background-color: linear-gradient(to bottom,
+    derive(-app-btn-1, 14%) 0%, derive(-app-btn-2, 14%) 48%, derive(-app-btn-3, 14%) 52%, derive(-app-btn-4, 14%) 100%);
+}
+
+.button:pressed {
+    -fx-background-color: linear-gradient(to bottom,
+    derive(-app-btn-3, -10%) 0%, -app-btn-3 48%, -app-btn-2 52%, -app-btn-4 100%);
+    -fx-effect: innershadow(gaussian, rgba(10, 40, 90, 0.55), 6, 0, 0, 2);
+}
+
+.button:disabled {
+    -fx-opacity: 0.5;
+}
+
+/* Quieter glass button for Logout, Refresh and the theme switch. Add with: button.getStyleClass().add("secondary") */
+.button.secondary {
+    -fx-background-color: linear-gradient(to bottom, -app-sec-1 0%, -app-sec-2 48%, -app-sec-3 52%, -app-sec-4 100%);
+    -fx-border-color: -app-border;
+    -fx-text-fill: -app-text;
+}
+
+.button.secondary:hover {
+    -fx-background-color: linear-gradient(to bottom,
+    derive(-app-sec-1, 10%) 0%, derive(-app-sec-2, 10%) 48%, derive(-app-sec-3, 10%) 52%, derive(-app-sec-4, 10%) 100%);
+}
+
+/* Green "go" button. Add with: button.getStyleClass().add("go") */
+.button.go {
+    -fx-background-color: linear-gradient(to bottom, #b4ee86 0%, #62bd34 48%, #43a01f 52%, #76d544 100%);
+    -fx-effect: dropshadow(gaussian, rgba(40, 120, 20, 0.45), 8, 0.1, 0, 2);
+}
+
+.button.go:hover {
+    -fx-background-color: linear-gradient(to bottom, #c6f5a0 0%, #78cf4c 48%, #52b02c 52%, #8ae258 100%);
+}
+
+/* Red button for Logout and other destructive actions. Add with: button.getStyleClass().add("danger") */
+.button.danger {
+    -fx-background-color: linear-gradient(to bottom, #ff9a8f 0%, #ec4a3c 48%, #cf2a1d 52%, #f0584a 100%);
+    -fx-effect: dropshadow(gaussian, rgba(150, 30, 20, 0.45), 8, 0.1, 0, 2);
+}
+
+.button.danger:hover {
+    -fx-background-color: linear-gradient(to bottom, #ffb0a7 0%, #f46457 48%, #dc3a2d 52%, #f77366 100%);
+}
+
+/* ---------- Inputs ---------- */
+
+.text-field,
+.password-field {
+    -fx-background-color: -app-input;
+    -fx-background-radius: 10;
+    -fx-border-color: -app-border;
+    -fx-border-radius: 10;
+    -fx-padding: 8 12 8 12;
+    -fx-text-inner-color: -app-text;
+    -fx-prompt-text-fill: -app-muted;
+    -fx-highlight-fill: -app-accent;
+    -fx-highlight-text-fill: white;
+    -fx-effect: innershadow(gaussian, -app-input-shadow, 4, 0, 0, 1);
+}
+
+.text-field:focused,
+.password-field:focused,
+.text-area:focused,
+.combo-box-base:focused {
+    -fx-border-color: -app-accent-light;
+    -fx-effect: dropshadow(gaussian, -app-accent-light, 8, 0.2, 0, 0);
+}
+
+.text-area {
+    -fx-background-color: -app-input;
+    -fx-background-radius: 10;
+    -fx-border-color: -app-border;
+    -fx-border-radius: 10;
+    -fx-text-inner-color: -app-text;
+    -fx-prompt-text-fill: -app-muted;
+    -fx-highlight-fill: -app-accent;
+    -fx-highlight-text-fill: white;
+    -fx-effect: innershadow(gaussian, -app-input-shadow, 4, 0, 0, 1);
+}
+
+.text-area .content {
+    -fx-background-color: -app-input;
+    -fx-background-radius: 10;
+}
+
+.combo-box-base {
+    -fx-background-color: linear-gradient(to bottom, -app-input, derive(-app-input, -8%));
+    -fx-background-radius: 10;
+    -fx-border-color: -app-border;
+    -fx-border-radius: 10;
+}
+
+.combo-box-base .list-cell {
+    -fx-text-fill: -app-text;
+}
+
+/* ---------- Header and tabs ---------- */
+
+.app-header {
+    -fx-background-color: linear-gradient(to bottom, -app-header-top, -app-header-bottom);
+    -fx-border-color: -app-edge;
+    -fx-border-width: 0 0 2 0;
+    -fx-effect: dropshadow(gaussian, -app-shadow, 10, 0.1, 0, 2);
+}
+
+.tab-pane > .tab-header-area > .tab-header-background {
+    -fx-background-color: transparent;
+}
+
+.tab-pane .tab {
+    -fx-background-color: linear-gradient(to bottom, -app-tab-top, -app-tab-bottom);
+    -fx-background-insets: 0;
+    -fx-background-radius: 12 12 0 0;
+    -fx-border-color: -app-edge;
+    -fx-border-radius: 12 12 0 0;
+    -fx-padding: 8 22 8 22;
+}
+
+.tab-pane .tab:selected {
+    -fx-background-color: linear-gradient(to bottom, -app-tabsel-top 0%, -app-tabsel-mid 50%, -app-tabsel-bottom 100%);
+    -fx-effect: dropshadow(gaussian, -app-shadow, 6, 0.1, 0, -1);
+}
+
+.tab-pane .tab .tab-label {
+    -fx-text-fill: -app-muted;
+    -fx-font-weight: bold;
+    -fx-font-size: 14px;
+}
+
+.tab-pane .tab:selected .tab-label {
+    -fx-text-fill: -app-accent;
+}
+
+.tab-pane > .tab-content-area {
+    -fx-background-color: transparent;
+}
+
+/* ---------- Lists and glass cards ---------- */
+
+.scroll-pane,
+.scroll-pane > .viewport {
+    -fx-background-color: transparent;
+}
+
+.scroll-pane {
+    -fx-padding: 0;
+}
+
+/* Add with: node.getStyleClass().add("card") */
+.card {
+    -fx-background-color: linear-gradient(to bottom, -app-card-top, -app-card-bottom);
+    -fx-background-radius: 14;
+    -fx-border-color: -app-edge;
+    -fx-border-width: 1.5;
+    -fx-border-radius: 14;
+    -fx-padding: 12 14 12 14;
+    -fx-effect: dropshadow(gaussian, -app-shadow, 12, 0.1, 0, 3);
+}
+
+/* ---------- Table ---------- */
+
+.table-view {
+    -fx-background-color: -app-table-bg;
+    -fx-background-radius: 12;
+    -fx-border-color: -app-edge;
+    -fx-border-width: 1.5;
+    -fx-border-radius: 12;
+    -fx-effect: dropshadow(gaussian, -app-shadow, 10, 0.1, 0, 2);
+}
+
+.table-view .column-header,
+.table-view .filler {
+    -fx-background-color: linear-gradient(to bottom, -app-table-head-top, -app-table-head-bottom);
+    -fx-size: 36;
+    -fx-border-color: transparent transparent -app-table-head-line transparent;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: -app-text;
+    -fx-font-weight: bold;
+}
+
+.table-row-cell {
+    -fx-background-color: -app-row;
+    -fx-border-color: transparent;
+    -fx-cell-size: 34;
+}
+
+.table-row-cell:odd {
+    -fx-background-color: -app-row-odd;
+}
+
+.table-row-cell:selected {
+    -fx-background-color: linear-gradient(to bottom, -app-row-select-top, -app-row-select-bottom);
+}
+
+.table-cell {
+    -fx-text-fill: -app-text;
+}
+
+.table-row-cell:selected .table-cell {
+    -fx-text-fill: white;
+}
+
+/* ---------- Login screen ---------- */
+
+.login-root {
+    -fx-background-color: linear-gradient(to bottom, -app-sky-top 0%, -app-sky-mid 55%, -app-sky-bottom 100%);
+}
+
+.app-title {
+    -fx-font-size: 30px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+    -fx-effect: dropshadow(gaussian, rgba(20, 100, 170, 0.75), 6, 0.3, 0, 2);
+}
