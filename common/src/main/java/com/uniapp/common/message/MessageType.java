@@ -5,6 +5,8 @@ public enum MessageType {
     LOGIN,
     LOGIN_OK,
     LOGIN_FAIL,
+    CHANGE_PASSWORD,
+    PASSWORD_CHANGED,
 
     // Announcements
     POST_ANNOUNCEMENT,
@@ -27,6 +29,20 @@ public enum MessageType {
     ATTENDANCE_CLOSED,
     GET_SESSION_RECORDS,
     SESSION_RECORDS,
+
+    // Administration
+    REGISTER_STUDENT,
+    STUDENT_REGISTERED,
+    HIRE_STAFF,
+    STAFF_HIRED,
+    LIST_ACCOUNTS,
+    ACCOUNT_LIST,
+    RESET_PASSWORD,
+    PASSWORD_RESET,
+    SET_ACCOUNT_ACTIVE,
+    ACCOUNT_UPDATED,
+    GET_AUDIT,
+    AUDIT_LIST,
 
     // Any request the server refuses or cannot complete
     ERROR

@@ -95,8 +95,9 @@ public class AttendanceTab extends VBox {
     }
 
     private void tick() {
-        // Logging out sets Session.user to null, so use that as the signal to stop for good.
-        if (Session.user == null) {
+        // Stop for good when the user has logged out, or when this tab's window has been replaced
+        // (for example after visiting the change-password screen, which builds a fresh main window).
+        if (Session.user == null || getScene() == null || getScene().getWindow() == null) {
             timer.stop();
             return;
         }

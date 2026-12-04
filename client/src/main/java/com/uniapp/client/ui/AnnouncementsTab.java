@@ -99,8 +99,9 @@ public class AnnouncementsTab extends VBox {
     }
 
     private void tick() {
-        // Logging out sets Session.user to null, so use that as the signal to stop for good.
-        if (Session.user == null) {
+        // Stop for good when the user has logged out, or when this tab's window has been replaced
+        // (for example after visiting the change-password screen, which builds a fresh main window).
+        if (Session.user == null || getScene() == null || getScene().getWindow() == null) {
             timer.stop();
             return;
         }
@@ -110,11 +111,9 @@ public class AnnouncementsTab extends VBox {
     private VBox buildPostForm() {
         titleField = new TextField();
         titleField.setPromptText("Title");
-        titleField.setMaxWidth(400);
 
         bodyArea = new TextArea();
         bodyArea.setPromptText("Write the announcement...");
-        bodyArea.setMaxWidth(500);
         bodyArea.setPrefRowCount(3);
         bodyArea.setWrapText(true);
 
