@@ -2,6 +2,7 @@ package com.uniapp.client;
 
 import com.uniapp.client.net.*;
 import com.uniapp.client.ui.ChangePasswordView;
+import com.uniapp.client.ui.IdleLogout;
 import com.uniapp.client.ui.MainWindow;
 import com.uniapp.client.ui.Theme;
 import com.uniapp.common.message.*;
@@ -22,6 +23,9 @@ public class ClientMain extends Application {
 
     private static final String APP_NAME = "Crosscheck";
     private static final String DEFAULT_SERVER = "localhost";
+
+    // Signed out after this long without the user touching the mouse or keyboard.
+    private static final int IDLE_MINUTES = 15;
 
     // Remembered between runs on this computer: the last reg number and server address. Never the password.
     private static final Preferences PREFS = Preferences.userNodeForPackage(ClientMain.class);
@@ -115,6 +119,9 @@ public class ClientMain extends Application {
         stage.setTitle(APP_NAME);
         stage.setScene(loginScene);
         stage.show();
+
+        // Any screen that loses its connection reports it here, and the user lands back on the login screen.
+        Session.onConnectionLost = this::sessionEnded;
 
         // Start in the box that still needs filling in.
         Platform.runLater(() -> (regField.getText().isEmpty() ? regField : passField).requestFocus());
@@ -224,7 +231,22 @@ public class ClientMain extends Application {
     }
 
     private void showMain(UserInfo info) {
-        stage.setScene(MainWindow.create(info, this::logout, () -> showChangePassword(info, false)));
+        Scene main = MainWindow.create(info, this::logout, () -> showChangePassword(info, false));
+        IdleLogout.watch(main, IDLE_MINUTES, this::idleLogout);
+        stage.setScene(main);
+    }
+
+    // The connection to the server was lost, or the server ended this session (for example because the
+    // account was deactivated). Either way the user is back at the login screen, with the reason shown.
+    private void sessionEnded() {
+        logout();
+        setStatus("You were signed out because the connection to the server was lost or your session was ended. "
+                + "Please log in again.", true);
+    }
+
+    private void idleLogout() {
+        logout();
+        setStatus("You were signed out after " + IDLE_MINUTES + " minutes without activity.", true);
     }
 
     private void showChangePassword(UserInfo info, boolean forced) {

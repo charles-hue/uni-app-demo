@@ -108,7 +108,7 @@ public class ChangePasswordView {
                     Platform.runLater(() -> {
                         changeButton.setDisable(false);
                         cancelButton.setDisable(false);
-                        showError(status, "Cannot reach the server.");
+                        Session.connectionLost();
                     });
                 }
             }).start();

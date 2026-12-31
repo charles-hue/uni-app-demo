@@ -158,7 +158,7 @@ public class AttendanceTab extends VBox {
             } catch (Exception ex) {
                 Platform.runLater(() -> {
                     checkInButton.setDisable(false);
-                    setStatus("Cannot reach server.", true);
+                    Session.connectionLost();
                 });
             }
         }).start();
@@ -264,7 +264,7 @@ public class AttendanceTab extends VBox {
                     Platform.runLater(() -> setStatus(String.valueOf(reply.getPayload()), true));
                 }
             } catch (Exception ex) {
-                Platform.runLater(() -> setStatus("Cannot reach server.", true));
+                Platform.runLater(() -> Session.connectionLost());
             }
         }).start();
     }
@@ -307,7 +307,7 @@ public class AttendanceTab extends VBox {
             } catch (Exception ex) {
                 Platform.runLater(() -> {
                     openButton.setDisable(false);
-                    setStatus("Cannot reach server.", true);
+                    Session.connectionLost();
                 });
             }
         }).start();
@@ -336,7 +336,7 @@ public class AttendanceTab extends VBox {
             } catch (Exception ex) {
                 Platform.runLater(() -> {
                     closeButton.setDisable(false);
-                    setStatus("Cannot reach server.", true);
+                    Session.connectionLost();
                 });
             }
         }).start();
@@ -358,7 +358,7 @@ public class AttendanceTab extends VBox {
                 }
             } catch (Exception ex) {
                 if (showErrors) {
-                    Platform.runLater(() -> setStatus("Cannot reach server.", true));
+                    Platform.runLater(() -> Session.connectionLost());
                 }
             }
         }).start();

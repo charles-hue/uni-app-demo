@@ -17,6 +17,7 @@ import org.mindrot.jbcrypt.BCrypt;
 
 import java.io.EOFException;
 import java.io.IOException;
+import java.io.InvalidClassException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.net.Socket;
@@ -72,6 +73,9 @@ public class ClientHandler implements Runnable {
             out.flush();
             ObjectInputStream in = new ObjectInputStream(socket.getInputStream());
 
+            // Only the classes a client is supposed to send may be built. Anything else is refused.
+            in.setObjectInputFilter(ObjectFilters.forServer());
+
             while (true) {
                 Message m = (Message) in.readObject();
                 System.out.println("Received: " + m.getType());
@@ -95,6 +99,11 @@ public class ClientHandler implements Runnable {
             }
         } catch (EOFException e) {
             System.out.println("Client disconnected");
+        } catch (InvalidClassException e) {
+            // The allow-list refused an object, so this client sent something no real client sends.
+            // The connection is dropped.
+            System.out.println("Refused an unexpected object from a client: " + e.getMessage());
+            audit("OBJECT_REFUSED", "", "A connection sent a class that is not allowed");
         } catch (IOException | ClassNotFoundException e) {
             System.out.println("Connection error: " + e.getMessage());
         } finally {

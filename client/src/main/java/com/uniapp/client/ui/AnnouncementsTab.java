@@ -111,9 +111,11 @@ public class AnnouncementsTab extends VBox {
     private VBox buildPostForm() {
         titleField = new TextField();
         titleField.setPromptText("Title");
+        titleField.setMaxWidth(300);
 
         bodyArea = new TextArea();
         bodyArea.setPromptText("Write the announcement...");
+        bodyArea.setMaxWidth(400);
         bodyArea.setPrefRowCount(3);
         bodyArea.setWrapText(true);
 
@@ -193,7 +195,7 @@ public class AnnouncementsTab extends VBox {
                     Platform.runLater(() -> setStatus(String.valueOf(reply.getPayload()), true));
                 }
             } catch (Exception ex) {
-                Platform.runLater(() -> setStatus("Cannot reach server.", true));
+                Platform.runLater(() -> Session.connectionLost());
             }
         }).start();
     }
@@ -245,7 +247,7 @@ public class AnnouncementsTab extends VBox {
             } catch (Exception ex) {
                 Platform.runLater(() -> {
                     postButton.setDisable(false);
-                    setStatus("Cannot reach server.", true);
+                    Session.connectionLost();
                 });
             }
         }).start();
@@ -299,6 +301,7 @@ public class AnnouncementsTab extends VBox {
             }
             card.getStyleClass().add("card");
             listBox.getChildren().add(card);
+            listBox.setMaxWidth(900);
         }
     }
 
@@ -363,7 +366,7 @@ public class AnnouncementsTab extends VBox {
                     }
                 });
             } catch (Exception ex) {
-                Platform.runLater(() -> setStatus("Cannot reach server.", true));
+                Platform.runLater(() -> Session.connectionLost());
             }
         }).start();
     }
@@ -399,7 +402,7 @@ public class AnnouncementsTab extends VBox {
                     }
                 });
             } catch (Exception ex) {
-                Platform.runLater(() -> setStatus("Cannot reach server.", true));
+                Platform.runLater(() -> Session.connectionLost());
             }
         }).start();
     }

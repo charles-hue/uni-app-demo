@@ -88,7 +88,7 @@ public class AuditTab extends VBox {
                     }
                 });
             } catch (Exception ex) {
-                Platform.runLater(() -> setStatus("Cannot reach the server.", true));
+                Platform.runLater(() -> Session.connectionLost());
             }
         }).start();
     }
