@@ -13,6 +13,20 @@ public class UserInfo implements Serializable {
     private final List<String> permissions;
     private final String track;
     private final Integer semester;
+    private final boolean mustChangePassword;
+
+    public UserInfo(
+            String regNo, String name, Role role, List<String> permissions,
+            String track, Integer semester, boolean mustChangePassword) {
+
+        this.regNo = regNo;
+        this.name = name;
+        this.role = role;
+        this.permissions = permissions;
+        this.track = track;
+        this.semester = semester;
+        this.mustChangePassword = mustChangePassword;
+    }
 
     public String getRegNo() {
         return regNo;
@@ -38,19 +52,18 @@ public class UserInfo implements Serializable {
         return semester;
     }
 
-    public UserInfo(
-            String regNo, String name, Role role, List<String> permissions,
-            String track, Integer semester) {
-
-        this.regNo = regNo;
-        this.name = name;
-        this.role = role;
-        this.permissions = permissions;
-        this.track = track;
-        this.semester = semester;
+    // True while the account still has a temporary password. The server then refuses everything
+    // except changing the password.
+    public boolean isMustChangePassword() {
+        return mustChangePassword;
     }
 
     public boolean hasPermission(String p) {
         return permissions.contains(p);
+    }
+
+    // UserInfo never changes after it is built, so "the same user, flag changed" is a new object.
+    public UserInfo withMustChangePassword(boolean value) {
+        return new UserInfo(regNo, name, role, permissions, track, semester, value);
     }
 }

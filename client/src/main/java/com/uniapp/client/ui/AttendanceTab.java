@@ -95,8 +95,9 @@ public class AttendanceTab extends VBox {
     }
 
     private void tick() {
-        // Logging out sets Session.user to null, so use that as the signal to stop for good.
-        if (Session.user == null) {
+        // Stop for good when the user has logged out, or when this tab's window has been replaced
+        // (for example after visiting the change-password screen, which builds a fresh main window).
+        if (Session.user == null || getScene() == null || getScene().getWindow() == null) {
             timer.stop();
             return;
         }
@@ -157,7 +158,7 @@ public class AttendanceTab extends VBox {
             } catch (Exception ex) {
                 Platform.runLater(() -> {
                     checkInButton.setDisable(false);
-                    setStatus("Cannot reach server.", true);
+                    Session.connectionLost();
                 });
             }
         }).start();
@@ -263,7 +264,7 @@ public class AttendanceTab extends VBox {
                     Platform.runLater(() -> setStatus(String.valueOf(reply.getPayload()), true));
                 }
             } catch (Exception ex) {
-                Platform.runLater(() -> setStatus("Cannot reach server.", true));
+                Platform.runLater(() -> Session.connectionLost());
             }
         }).start();
     }
@@ -306,7 +307,7 @@ public class AttendanceTab extends VBox {
             } catch (Exception ex) {
                 Platform.runLater(() -> {
                     openButton.setDisable(false);
-                    setStatus("Cannot reach server.", true);
+                    Session.connectionLost();
                 });
             }
         }).start();
@@ -335,7 +336,7 @@ public class AttendanceTab extends VBox {
             } catch (Exception ex) {
                 Platform.runLater(() -> {
                     closeButton.setDisable(false);
-                    setStatus("Cannot reach server.", true);
+                    Session.connectionLost();
                 });
             }
         }).start();
@@ -357,7 +358,7 @@ public class AttendanceTab extends VBox {
                 }
             } catch (Exception ex) {
                 if (showErrors) {
-                    Platform.runLater(() -> setStatus("Cannot reach server.", true));
+                    Platform.runLater(() -> Session.connectionLost());
                 }
             }
         }).start();

@@ -7,6 +7,8 @@ import com.mongodb.client.model.Indexes;
 import com.uniapp.common.model.Catalog;
 import com.uniapp.server.config.DBConnection;
 import com.uniapp.server.dao.AttendanceDAO;
+import com.uniapp.common.model.Role;
+import com.uniapp.server.security.RolePermissions;
 import org.bson.Document;
 import org.mindrot.jbcrypt.BCrypt;
 
@@ -34,7 +36,7 @@ public class SeedData {
         MongoDatabase db = DBConnection.getDatabase();
 
         for (String name : List.of("users", "courses", "announcements",
-                "attendance_sessions", "attendance_records")) {
+                "attendance_sessions", "attendance_records", "audit", "counters")) {
             db.getCollection(name).drop();
         }
 
@@ -52,25 +54,21 @@ public class SeedData {
 
         // Staff. Reg numbers are stored uppercase, because login upper-cases what is typed.
         users.insertMany(List.of(
-                staff(hash, "MGR/01", "Demo Manager", "MANAGER",
-                        "POST_ANNOUNCEMENT", "DELETE_ANY_ANNOUNCEMENT"),
-                staff(hash, "CNS/01", "Demo Counsellor", "COUNSELLOR",
-                        "POST_ANNOUNCEMENT"),
-                staff(hash, "INS/01", "Demo Instructor", "INSTRUCTOR",
-                        "POST_ANNOUNCEMENT", "OPEN_ATTENDANCE"),
-                staff(hash, "INS/02", "Second Instructor", "INSTRUCTOR",
-                        "POST_ANNOUNCEMENT", "OPEN_ATTENDANCE"),
+                staff(hash, "MGR/01", "Demo Manager", "MANAGER"),
+                staff(hash, "CNS/01", "Demo Counsellor", "COUNSELLOR"),
+                staff(hash, "INS/01", "Demo Instructor", "INSTRUCTOR"),
+                staff(hash, "INS/02", "Second Instructor", "INSTRUCTOR"),
                 staff(hash, "MNT/01", "Demo Maintenance", "MAINTENANCE")
         ));
 
         // Students: two tracks, a couple of semesters, enough variety to show enrollment and filtering.
         users.insertMany(List.of(
-                student(hash, "STU/001", "Student One", trackA, 1),
-                student(hash, "STU/002", "Student Two", trackA, 2),
-                student(hash, "STU/003", "Student Three", trackB, 1),
-                student(hash, "STU/004", "Student Four", trackA, 1),
-                student(hash, "STU/005", "Student Five", trackB, 1),
-                student(hash, "STU/006", "Student Six", trackB, 2)
+                student(hash, "STU/001", "Student One", trackA, 1, false),
+                student(hash, "STU/002", "Student Two", trackA, 2, false),
+                student(hash, "STU/003", "Student Three", trackB, 1, false),
+                student(hash, "STU/004", "Student Four", trackA, 1, false),
+                student(hash, "STU/005", "Student Five", trackB, 1, false),
+                student(hash, "STU/006", "Student Six", trackB, 2, true)
         ));
 
         // Courses. A course belongs to a student when the student's track and semester match one audience.
@@ -108,24 +106,33 @@ public class SeedData {
         System.out.println("  INS/01  instructor     INS/02  instructor");
         System.out.println("  MNT/01  maintenance");
         System.out.println("  STU/001 .. STU/006  students");
+        System.out.println("  STU/006 starts with a temporary password, so it must be changed at first login.");
         System.exit(0); // the database connection keeps the program alive otherwise
     }
 
-    private static Document staff(String hash, String regNo, String name, String role, String... permissions) {
+    // Permissions come from RolePermissions, the same table the server uses when it hires someone.
+    private static Document staff(String hash, String regNo, String name, String role) {
         return new Document("regNo", regNo)
                 .append("name", name)
                 .append("passwordHash", hash)
                 .append("role", role)
-                .append("permissions", List.of(permissions));
+                .append("permissions", RolePermissions.forRole(Role.valueOf(role)))
+                .append("active", true)
+                .append("mustChangePassword", false);
     }
 
-    private static Document student(String hash, String regNo, String name, String track, int semester) {
+    // mustChange = true makes an account start with a temporary password, which the server forces
+    // the person to replace at their first login.
+    private static Document student(String hash, String regNo, String name, String track, int semester,
+                                    boolean mustChange) {
         return new Document("regNo", regNo)
                 .append("name", name)
                 .append("passwordHash", hash)
                 .append("role", "STUDENT")
                 .append("track", track)
-                .append("semester", semester);
+                .append("semester", semester)
+                .append("active", true)
+                .append("mustChangePassword", mustChange);
     }
 
     private static Document audience(String track, int semester) {
